@@ -1,6 +1,6 @@
 import { memo } from 'react';
 
-const WA_MESSAGE = encodeURIComponent('Hello SafeView Acrylics, I would like to know more about the TV Screen Protection Guard.');
+const WA_MESSAGE = encodeURIComponent(`Hello SafeView Acrylics,\n*_"Don't Let One Throw Cost You a New TV"_*\n\nI would like to know more about the TV Screen Protection Guard.`);
 const WA_URL = `https://wa.me/918866604889?text=${WA_MESSAGE}`;
 
 export const FloatingWhatsApp = memo(function FloatingWhatsApp() {

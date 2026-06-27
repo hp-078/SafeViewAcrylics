@@ -48,7 +48,19 @@ export const Calculator = memo(function Calculator() {
   }, [size, thickness]);
 
   const handleWhatsApp = useCallback(() => {
-    const message = `Hello SafeView Acrylics,\n\nI am interested in purchasing a TV Protection Guard.\n\nTV Size: ${size}"\nThickness: ${thickness} mm\nPrice: ₹${price}\nLocation: ${location || 'Not Provided'}\n\nPlease contact me.\n\nThank You.`;
+    const message = `Hello SafeView Acrylics,
+*_"Don't Let One Throw Cost You a New TV"_*
+
+I am interested in purchasing a TV Protection Guard.
+
+TV Size: ${size}"
+Thickness: ${thickness} mm
+Price: ₹${price}
+Location: ${location || 'Not Provided'}
+
+Please contact me.
+
+Thank You.`;
     const encodedMessage = encodeURIComponent(message);
     window.open(`https://wa.me/918866604889?text=${encodedMessage}`, '_blank', 'noopener,noreferrer');
   }, [size, thickness, price, location]);
