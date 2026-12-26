@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
   <!-- Background rounded square matching the Navbar logo tile -->
-  <rect width="32" height="32" rx="8" fill="#0F172A"/>
+  <rect width="32" height="32" rx="8" fill="#1F4E9E"/>
 
   <!-- ShieldCheck icon (Lucide-style), centred at 16,16, scaled to fit -->
   <!-- Shield shape -->
@@ -16,7 +16,7 @@
   <polyline
     points="11.5,16 14.5,19 20.5,13"
     fill="none"
-    stroke="white"
+    stroke="#F9A03F"
     stroke-width="2"
     stroke-linecap="round"
     stroke-linejoin="round"

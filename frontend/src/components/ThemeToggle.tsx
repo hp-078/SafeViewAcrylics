@@ -1,56 +1,32 @@
-import { useEffect, useState } from 'react';
-import { Sun, Moon } from 'lucide-react';
-import { motion } from 'framer-motion';
+import { useState } from 'react';
+import { Moon, Sun } from 'lucide-react';
+
+type Theme = 'light' | 'dark';
+
+// The inline script in index.html sets data-theme before the first paint
+function readTheme(): Theme {
+  return document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+}
 
 export function ThemeToggle() {
-  const [theme, setTheme] = useState<'light' | 'dark'>('dark');
-
-  useEffect(() => {
-    // Read the theme from documentElement that was set by inline script
-    const currentTheme = document.documentElement.getAttribute('data-theme') as 'light' | 'dark';
-    if (currentTheme) {
-      setTheme(currentTheme);
-    }
-  }, []);
+  const [theme, setTheme] = useState<Theme>(readTheme);
+  const nextTheme: Theme = theme === 'light' ? 'dark' : 'light';
+  const Icon = theme === 'light' ? Moon : Sun;
 
   const toggleTheme = () => {
-    const newTheme = theme === 'light' ? 'dark' : 'light';
-    setTheme(newTheme);
-    document.documentElement.setAttribute('data-theme', newTheme);
-    localStorage.setItem('theme', newTheme);
+    document.documentElement.setAttribute('data-theme', nextTheme);
+    localStorage.setItem('theme', nextTheme);
+    setTheme(nextTheme);
   };
 
   return (
     <button
+      type="button"
       onClick={toggleTheme}
-      className="relative p-2 rounded-xl spatial-glass text-primary hover:text-accent transition-colors flex items-center justify-center overflow-hidden w-10 h-10"
-      aria-label="Toggle theme"
+      className="flex size-11 items-center justify-center rounded-full text-ink transition-colors hover:bg-wall"
+      aria-label={`Switch to ${nextTheme} mode`}
     >
-      <motion.div
-        initial={false}
-        animate={{ 
-          scale: theme === 'dark' ? 1 : 0,
-          opacity: theme === 'dark' ? 1 : 0,
-          rotate: theme === 'dark' ? 0 : 90
-        }}
-        transition={{ duration: 0.3 }}
-        className="absolute"
-      >
-        <Moon size={20} />
-      </motion.div>
-      
-      <motion.div
-        initial={false}
-        animate={{ 
-          scale: theme === 'light' ? 1 : 0,
-          opacity: theme === 'light' ? 1 : 0,
-          rotate: theme === 'light' ? 0 : -90
-        }}
-        transition={{ duration: 0.3 }}
-        className="absolute"
-      >
-        <Sun size={20} />
-      </motion.div>
+      <Icon size={22} aria-hidden="true" />
     </button>
   );
 }

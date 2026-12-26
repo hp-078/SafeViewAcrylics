@@ -1,48 +1,24 @@
-import React from 'react';
-import { clsx, type ClassValue } from 'clsx';
+import type { AnchorHTMLAttributes, ReactNode } from 'react';
+import { clsx } from 'clsx';
 import { twMerge } from 'tailwind-merge';
 
-/** Utility to merge tailwind classes */
-export function cn(...inputs: ClassValue[]) {
-  return twMerge(clsx(inputs));
+interface ButtonLinkProps extends AnchorHTMLAttributes<HTMLAnchorElement> {
+  variant?: 'primary' | 'whatsapp';
+  children: ReactNode;
 }
 
-interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: 'primary' | 'secondary' | 'outline' | 'ghost' | 'glass';
-  size?: 'sm' | 'md' | 'lg' | 'icon';
-  children: React.ReactNode;
-}
+const BASE =
+  'inline-flex min-h-12 items-center justify-center gap-2.5 rounded-full px-6 text-center font-display text-lg font-semibold leading-tight transition-colors';
 
-export function Button({
-  className,
-  variant = 'primary',
-  size = 'md',
-  children,
-  ...props
-}: ButtonProps) {
-  const baseStyles = 'inline-flex items-center justify-center rounded-xl font-bold transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none active:scale-95';
-  
-  const variants = {
-    primary: 'neo-flat text-primary hover:text-secondary',
-    secondary: 'neo-flat text-accent',
-    outline: 'border-2 border-primary/20 text-primary hover:bg-primary/5 neo-pressed',
-    ghost: 'text-text-secondary hover:text-primary hover:bg-primary/5',
-    glass: 'spatial-glass text-primary hover:bg-white/30',
-  };
+const VARIANTS = {
+  primary: 'bg-accent text-night hover:bg-[#ffb45f]',
+  whatsapp: 'bg-whatsapp text-white hover:bg-whatsapp-dark',
+};
 
-  const sizes = {
-    sm: 'h-9 px-4 text-sm',
-    md: 'h-12 px-6 text-base',
-    lg: 'h-14 px-8 text-lg',
-    icon: 'h-12 w-12',
-  };
-
+export function ButtonLink({ variant = 'primary', className, children, ...props }: ButtonLinkProps) {
   return (
-    <button
-      className={cn(baseStyles, variants[variant], sizes[size], className)}
-      {...props}
-    >
+    <a className={twMerge(clsx(BASE, VARIANTS[variant], className))} {...props}>
       {children}
-    </button>
+    </a>
   );
 }

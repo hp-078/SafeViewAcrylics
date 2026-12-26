@@ -1,98 +1,78 @@
-import { useState, useEffect } from 'react';
-import { Menu, X, ShieldCheck } from 'lucide-react';
-import { Button } from './ui/Button';
+import { useState } from 'react';
+import { Menu, X } from 'lucide-react';
+import { Logo } from './Logo';
 import { ThemeToggle } from './ThemeToggle';
+import { ButtonLink } from './ui/Button';
+
+const NAV_LINKS = [
+  { name: 'How it fits', href: '#product' },
+  { name: 'Prices', href: '#pricing' },
+  { name: 'Questions', href: '#faq' },
+  { name: 'Contact', href: '#contact' },
+];
 
 export function Navbar() {
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
-    };
-    // passive: true lets browser scroll immediately without waiting for JS
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
-  const navLinks = [
-    { name: 'Product', href: '#product' },
-    { name: 'Pricing', href: '#pricing' },
-    { name: 'FAQ', href: '#faq' },
-  ];
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const closeMenu = () => setIsMenuOpen(false);
 
   return (
-    <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${isScrolled
-          ? 'spatial-glass border-b border-border shadow-sm py-4'
-          : 'bg-transparent py-6'
-        }`}
-    >
-      <div className="container mx-auto px-6 md:px-12 flex items-center justify-between">
-        <a href="/" className="flex items-center gap-2 group">
-          <div className="w-10 h-10 rounded-xl bg-primary text-background flex items-center justify-center group-hover:scale-105 transition-transform">
-            <ShieldCheck size={24} />
-          </div>
-          <div>
-            <span className="font-display font-bold text-2xl leading-none text-primary block">SafeView</span>
-            <span className="text-[10px] font-bold text-text-secondary tracking-[0.2em] uppercase">Acrylics</span>
-          </div>
+    <header className="sticky top-0 z-40 border-b border-line bg-page">
+      <div className="page-width flex h-18 items-center justify-between gap-4">
+        <a href="/" aria-label="SafeView Acrylics home" className="rounded-2xl">
+          <Logo />
         </a>
 
-        {/* Desktop Nav */}
-        <div className="hidden md:flex items-center gap-6">
-          <nav className="flex items-center gap-6 mr-2">
-            {navLinks.map((link) => (
+        <div className="flex items-center gap-2">
+          <nav aria-label="Main" className="mr-2 hidden items-center gap-1 lg:flex">
+            {NAV_LINKS.map((link) => (
               <a
-                key={link.name}
+                key={link.href}
                 href={link.href}
-                className="text-sm font-semibold text-text-secondary hover:text-primary transition-colors"
+                className="rounded-full px-4 py-2 font-medium text-ink transition-colors hover:bg-wall"
               >
                 {link.name}
               </a>
             ))}
           </nav>
-          <div className="h-6 w-px bg-border"></div>
           <ThemeToggle />
-          <Button variant="primary" size="sm" onClick={() => window.location.href = '#calculator'}>
-            Check Price
-          </Button>
-        </div>
-
-        {/* Mobile Toggle */}
-        <div className="flex items-center gap-4 md:hidden">
-          <ThemeToggle />
+          <ButtonLink href="#calculator" className="hidden min-h-11 px-5 sm:inline-flex">
+            Check price
+          </ButtonLink>
           <button
-            className="text-primary"
-            aria-label={isMobileMenuOpen ? 'Close menu' : 'Open menu'}
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+            type="button"
+            className="flex size-11 items-center justify-center rounded-full hover:bg-wall lg:hidden"
+            aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={isMenuOpen}
+            aria-controls="mobile-menu"
+            onClick={() => setIsMenuOpen((isOpen) => !isOpen)}
           >
-            {isMobileMenuOpen ? <X size={28} /> : <Menu size={28} />}
+            {isMenuOpen ? <X size={26} aria-hidden="true" /> : <Menu size={26} aria-hidden="true" />}
           </button>
         </div>
       </div>
 
-      {/* Mobile Nav */}
-      {isMobileMenuOpen && (
-        <div className="absolute top-full left-0 right-0 spatial-glass border-b border-border p-6 flex flex-col gap-4 shadow-xl md:hidden">
-          {navLinks.map((link) => (
-            <a
-              key={link.name}
-              href={link.href}
-              className="text-lg font-semibold text-primary py-2 border-b border-border/50"
-              onClick={() => setIsMobileMenuOpen(false)}
-            >
-              {link.name}
-            </a>
-          ))}
-          <Button variant="primary" className="w-full mt-4" onClick={() => {
-            setIsMobileMenuOpen(false);
-            window.location.href = '#calculator';
-          }}>
-            Check Price
-          </Button>
-        </div>
+      {isMenuOpen && (
+        <nav
+          id="mobile-menu"
+          aria-label="Main"
+          className="absolute inset-x-0 top-full border-b border-line bg-page shadow-xl lg:hidden"
+        >
+          <div className="page-width flex flex-col py-4">
+            {NAV_LINKS.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                onClick={closeMenu}
+                className="py-3 font-display text-2xl font-semibold"
+              >
+                {link.name}
+              </a>
+            ))}
+            <ButtonLink href="#calculator" onClick={closeMenu} className="mt-3 sm:hidden">
+              Check price
+            </ButtonLink>
+          </div>
+        </nav>
       )}
     </header>
   );

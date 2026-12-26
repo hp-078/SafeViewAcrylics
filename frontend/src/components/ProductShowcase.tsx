@@ -1,102 +1,56 @@
-import { memo } from 'react';
-import { motion } from 'framer-motion';
-import { Card } from './ui/Card';
-import { Maximize, Layers } from 'lucide-react';
+const OPTIONS = [
+  { thickness: '3 mm', barHeight: 'h-6', text: 'Right for TVs up to 43″. Light, slim and protects well against scratches.' },
+  { thickness: '4 mm', barHeight: 'h-8', text: 'Our pick for 50″ and larger, and for busy homes with kids or pets.' },
+];
 
-// Stable outside component — no recreation on re-renders
-const containerVariants = {
-  hidden: { opacity: 0 },
-  visible: { opacity: 1, transition: { staggerChildren: 0.2 } },
-};
-
-const itemVariants = {
-  hidden: { opacity: 0, y: 30 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.6 } },
-};
-
-export const ProductShowcase = memo(function ProductShowcase() {
+export function ProductShowcase() {
   return (
-    <section className="py-24 relative z-10" id="product">
-      <div className="container mx-auto px-6 md:px-12">
-        <div className="flex flex-col items-center justify-center text-center w-full max-w-4xl mx-auto mb-12 spatial-glass p-6 md:p-8 rounded-3xl">
-          <span className="font-serif italic text-xl md:text-2xl text-primary/80 -mb-2 md:-mb-3 relative z-10">
-            Precision Crafted
-          </span>
-          <h2 className="font-serif font-bold text-4xl md:text-6xl text-transparent bg-clip-text bg-gradient-to-b from-primary via-primary to-primary/40 leading-none pb-2">
-            Protection
-          </h2>
+    <section id="product" className="page-width py-16 md:py-28">
+      <div className="grid gap-x-16 gap-y-10 lg:grid-cols-2 lg:items-center">
+        <div className="grid grid-cols-2 items-start gap-3 md:gap-5">
+          <img
+            src="/images/angle3.webp"
+            alt="Back of a TV with the guard's black strap running from top to bottom"
+            loading="lazy"
+            width={512}
+            height={768}
+            className="aspect-[3/4] w-full rounded-[1.75rem] object-cover"
+          />
+          <img
+            src="/images/angle2.webp"
+            alt="Top corner of a TV showing the clear acrylic sheet and its strap"
+            loading="lazy"
+            width={512}
+            height={768}
+            className="mt-10 aspect-[3/4] w-full rounded-[1.75rem] object-cover md:mt-16"
+          />
         </div>
 
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-100px" }}
-          className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center"
-        >
-          {/* Visual Showcase */}
-          <motion.div variants={itemVariants} className="relative group perspective-1000">
-            <div className="relative w-full aspect-video rounded-2xl overflow-hidden shadow-2xl transition-transform duration-500 transform-style-3d group-hover:rotate-x-2 group-hover:rotate-y-2">
-              <img
-                src="/images/hero_tv.webp"
-                alt="SafeView Acrylic TV Screen Guard on a TV"
-                loading="lazy"
-                decoding="async"
-                width={800}
-                height={450}
-                className="w-full h-full object-cover"
-              />
-              {/* Reflection Effect */}
-              <div className="absolute inset-0 bg-gradient-to-tr from-white/10 via-transparent to-white/40 mix-blend-overlay" aria-hidden="true"></div>
-              <div className="absolute inset-0 bg-gradient-to-t from-primary/80 to-transparent" aria-hidden="true"></div>
-              <div className="absolute bottom-6 left-6 text-white">
-                <p className="font-display font-bold text-2xl tracking-wide">SafeView Shield</p>
-                <p className="text-white/80 text-sm">Ultra-Clear Optical Grade</p>
+        <div>
+          <h2 className="section-title">Straps on in 2 minutes. No drilling.</h2>
+          <p className="mt-5 max-w-[52ch] text-xl leading-relaxed text-ink-soft">
+            The guard rests on the top edge of your TV and the straps hold it in place. You don't
+            need any tools, and the remote still works through it.
+          </p>
+
+          <dl className="mt-10 space-y-7">
+            {OPTIONS.map((option) => (
+              <div key={option.thickness} className="grid grid-cols-[6.5rem_1fr] items-center gap-5">
+                <dt>
+                  <span
+                    className={`block w-full rounded-md border-2 border-brand bg-acrylic ${option.barHeight}`}
+                    aria-hidden="true"
+                  />
+                  <span className="mt-1.5 block font-display text-2xl font-semibold leading-none">
+                    {option.thickness}
+                  </span>
+                </dt>
+                <dd className="max-w-[40ch] leading-relaxed">{option.text}</dd>
               </div>
-            </div>
-          </motion.div>
-
-          {/* Details & Thickness Comparison */}
-          <motion.div variants={itemVariants} className="space-y-6">
-            <h3 className="font-heading font-bold text-3xl text-primary">Choose Your Shield</h3>
-            <p className="text-text-secondary">
-              We offer two distinct thickness options, carefully calibrated for different screen sizes and environments.
-            </p>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mt-8">
-              <Card className="spatial-glass border-none hover:neo-pressed transition-all duration-300">
-                <div className="flex items-center gap-4 mb-4">
-                  <div className="w-12 h-12 rounded-xl neo-convex flex items-center justify-center text-primary">
-                    <Maximize size={24} />
-                  </div>
-                  <div>
-                    <h4 className="font-heading font-bold text-xl text-primary">3 mm</h4>
-                    <span className="text-xs font-semibold text-text-secondary uppercase tracking-wider">Standard</span>
-                  </div>
-                </div>
-                <p className="text-sm text-text-primary/80">
-                  Perfect for smaller displays up to 43". Offers excellent scratch protection while maintaining a minimalist profile.
-                </p>
-              </Card>
-
-              <Card className="spatial-glass border-none hover:neo-pressed transition-all duration-300">
-                <div className="flex items-center gap-4 mb-4">
-                  <div className="w-12 h-12 rounded-xl neo-convex flex items-center justify-center text-accent">
-                    <Layers size={24} />
-                  </div>
-                  <div>
-                    <h4 className="font-heading font-bold text-xl text-primary">4 mm</h4>
-                    <span className="text-xs font-semibold text-accent uppercase tracking-wider">Heavy Duty</span>
-                  </div>
-                </div>
-                <p className="text-sm text-text-primary/80">
-                  Preferable for 50" and larger TVs. Maximum impact resistance for busy households with kids or pets.
-                </p>
-              </Card>
-            </div>
-          </motion.div>
-        </motion.div>
+            ))}
+          </dl>
+        </div>
       </div>
     </section>
   );
-});
+}

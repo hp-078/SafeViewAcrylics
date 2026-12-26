@@ -5,14 +5,12 @@ import { FloatingWhatsApp } from './components/FloatingWhatsApp';
 
 function App() {
   return (
-    <div className="min-h-screen flex flex-col">
+    <>
       <Navbar />
-      <div className="flex-grow">
-        <Home />
-      </div>
+      <Home />
       <Footer />
       <FloatingWhatsApp />
-    </div>
+    </>
   );
 }
 

@@ -8,11 +8,11 @@
     "build": "tsc -b && vite build",
     "lint": "oxlint",
     "preview": "vite preview",
-    "convert-images": "node scripts/convert-images.mjs"
+    "convert-images": "node scripts/convert-images.mjs",
+    "test": "node --test \"tests/*.test.ts\""
   },
   "dependencies": {
     "clsx": "^2.1.1",
-    "framer-motion": "^12.42.0",
     "lucide-react": "^1.21.0",
     "react": "^19.2.7",
     "react-dom": "^19.2.7",

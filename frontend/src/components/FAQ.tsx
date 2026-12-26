@@ -1,8 +1,5 @@
-import { useState, memo } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
 import { ChevronDown } from 'lucide-react';
 
-// Stable outside component — prevents recreation on each render
 const FAQS = [
   {
     q: 'How is the acrylic guard installed?',
@@ -30,70 +27,24 @@ const FAQS = [
   }
 ];
 
-// Collapse animation config — stable object, not recreated each render
-const collapseVariants = {
-  initial: { height: 0, opacity: 0 },
-  animate: { height: 'auto', opacity: 1 },
-  exit: { height: 0, opacity: 0 },
-  transition: { duration: 0.3 },
-};
-
-export const FAQ = memo(function FAQ() {
-  const [openIndex, setOpenIndex] = useState<number | null>(0);
-
+export function FAQ() {
   return (
-    <section className="py-24 relative z-10" id="faq">
-      <div className="container mx-auto px-6 md:px-12 relative z-10">
-        <div className="flex flex-col items-center justify-center text-center w-full max-w-4xl mx-auto mb-12 spatial-glass p-6 md:p-8 rounded-3xl">
-          <span className="font-serif italic text-xl md:text-2xl text-primary/80 -mb-2 md:-mb-3 relative z-10">
-            Common
-          </span>
-          <h2 className="font-serif font-bold text-4xl md:text-6xl text-transparent bg-clip-text bg-gradient-to-b from-primary via-primary to-primary/40 leading-none pb-2">
-            Questions
-          </h2>
-        </div>
+    <section id="faq" className="page-width pb-16 md:pb-28">
+      <div className="grid gap-x-16 gap-y-8 lg:grid-cols-[1fr_1.5fr]">
+        <h2 className="section-title">Questions people ask us</h2>
 
-        <div className="max-w-3xl mx-auto space-y-4">
-          {FAQS.map((faq, idx) => {
-            const isOpen = openIndex === idx;
-            return (
-              <div
-                key={idx}
-                className={`border border-border rounded-2xl overflow-hidden transition-all duration-300 ${isOpen ? 'spatial-glass shadow-lg border-secondary/50' : 'bg-transparent hover:bg-black/20'}`}
-              >
-                <button
-                  className="w-full px-6 py-5 flex items-center justify-between text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary"
-                  onClick={() => setOpenIndex(isOpen ? null : idx)}
-                  aria-expanded={isOpen}
-                  aria-controls={`faq-answer-${idx}`}
-                  id={`faq-question-${idx}`}
-                >
-                  <span className="font-heading font-bold text-lg text-primary pr-8">{faq.q}</span>
-                  <ChevronDown
-                    className={`text-primary transition-transform duration-300 flex-shrink-0 ${isOpen ? 'rotate-180' : ''}`}
-                    size={20}
-                    aria-hidden="true"
-                  />
-                </button>
-                <AnimatePresence>
-                  {isOpen && (
-                    <motion.div
-                      id={`faq-answer-${idx}`}
-                      role="region"
-                      aria-labelledby={`faq-question-${idx}`}
-                      {...collapseVariants}
-                    >
-                      <div className="px-6 pb-6 text-text-secondary">
-                        {faq.a}
-                      </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </div>
-            );
-          })}
+        <div className="border-b border-line">
+          {FAQS.map((faq, index) => (
+            <details key={faq.q} name="faq" open={index === 0} className="faq-item border-t border-line">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-5 font-display text-xl font-semibold leading-snug md:text-2xl">
+                {faq.q}
+                <ChevronDown className="faq-chevron shrink-0 transition-transform" size={24} aria-hidden="true" />
+              </summary>
+              <p className="max-w-[62ch] pb-6 leading-relaxed text-ink-soft">{faq.a}</p>
+            </details>
+          ))}
         </div>
       </div>
     </section>
   );
-});
+}

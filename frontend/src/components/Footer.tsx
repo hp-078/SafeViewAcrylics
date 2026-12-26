@@ -1,74 +1,60 @@
-import { memo } from 'react';
-import { ShieldCheck, Phone, Mail } from 'lucide-react';
+import { Mail, Phone } from 'lucide-react';
+import { Logo } from './Logo';
+import { ButtonLink } from './ui/Button';
+import { WhatsAppIcon } from './ui/WhatsAppIcon';
+import { COUNTRY_CODE, EMAIL, PHONE_NUMBER, WHATSAPP_NUMBER } from '../lib/contact';
+import { GENERAL_ENQUIRY_URL } from '../lib/whatsapp';
 
-export const Footer = memo(function Footer() {
+const CONTACT_LINK = 'inline-flex min-h-11 items-center gap-3 font-medium underline-offset-4 hover:underline';
+
+export function Footer() {
   return (
-    <footer className="spatial-glass relative z-10 pt-16 pb-8 border-t border-border mt-12">
-      <div className="container mx-auto px-6 md:px-12 grid grid-cols-1 lg:grid-cols-5 gap-12 mb-16 border-b border-primary/10 pb-12">
-        <div className="col-span-1 lg:col-span-2">
-          <div className="flex items-center gap-2 mb-6">
-            <div className="w-10 h-10 rounded-xl bg-primary text-background flex items-center justify-center">
-              <ShieldCheck size={24} />
-            </div>
-            <div>
-              <span className="font-display font-bold text-2xl leading-none text-primary block">SafeView</span>
-              <span className="text-xs font-semibold text-primary/70 tracking-widest uppercase">Acrylics</span>
-            </div>
+    <footer id="contact" className="bg-wall">
+      <div className="page-width py-16 md:py-20">
+        <div className="grid gap-x-16 gap-y-10 md:grid-cols-[1.4fr_1fr] md:items-center">
+          <div>
+            <h2 className="section-title">Not sure which one? Ask us.</h2>
+            <ButtonLink
+              href={GENERAL_ENQUIRY_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              variant="whatsapp"
+              className="mt-7 min-h-14 px-7 text-xl"
+            >
+              <WhatsAppIcon />
+              WhatsApp {WHATSAPP_NUMBER}
+            </ButtonLink>
+            <ul className="mt-5">
+              <li>
+                <a href={`tel:+${COUNTRY_CODE}${PHONE_NUMBER}`} className={CONTACT_LINK}>
+                  <Phone size={20} aria-hidden="true" />
+                  {PHONE_NUMBER}
+                </a>
+              </li>
+              <li>
+                <a href={`mailto:${EMAIL}`} className={CONTACT_LINK}>
+                  <Mail size={20} aria-hidden="true" />
+                  {EMAIL}
+                </a>
+              </li>
+            </ul>
           </div>
-          <p className="text-primary/70 font-body max-w-sm">
-            Premium LCD/LED TV Screen Protection Guards. Made from high-quality acrylic to keep your screens safe from accidental damage, scratches, and daily wear.
-          </p>
+
+          <img
+            src="/images/card.webp"
+            alt="SafeView Acrylics business card"
+            loading="lazy"
+            width={1600}
+            height={941}
+            className="h-auto w-full max-w-md rounded-xl"
+          />
         </div>
 
-        <div>
-          <h2 className="font-heading font-bold text-lg mb-6 text-primary">Quick Links</h2>
-          <ul className="flex flex-col gap-4 text-primary/70">
-            <li><a href="#product" className="hover:text-primary transition-colors">Product Showcase</a></li>
-            <li><a href="#calculator" className="hover:text-primary transition-colors">Pricing Calculator</a></li>
-            <li><a href="#faq" className="hover:text-primary transition-colors">FAQ</a></li>
-          </ul>
+        <div className="mt-14 flex flex-wrap items-center justify-between gap-x-8 gap-y-4">
+          <Logo />
+          <p className="text-base">© {new Date().getFullYear()} SafeView Acrylics</p>
         </div>
-
-        <div>
-          <h2 className="font-heading font-bold text-lg mb-6 text-primary">Contact</h2>
-          <ul className="flex flex-col gap-4 text-primary/70">
-            <li className="flex items-center gap-3">
-              <Phone size={18} aria-hidden="true" />
-              <span>9537217536</span>
-            </li>
-            <li className="flex items-center gap-3">
-              <Phone size={18} aria-hidden="true" />
-              <span>8866604889 (WhatsApp)</span>
-            </li>
-            <li className="flex items-center gap-3">
-              <Mail size={18} aria-hidden="true" />
-              <a href="mailto:rahul9006pip@gmail.com" className="hover:text-primary transition-colors">
-                rahul9006pip@gmail.com
-              </a>
-            </li>
-          </ul>
-        </div>
-
-        <div className="col-span-1 lg:col-span-1 flex flex-col items-start lg:items-end">
-          <h2 className="font-heading font-bold text-lg mb-6 text-primary w-full text-left lg:text-right">Digital Business Card</h2>
-          <div className="relative group rounded-xl overflow-hidden shadow-2xl border border-border w-full max-w-[280px]">
-            <img
-              src="/images/card.webp"
-              alt="SafeView Acrylics Business Card"
-              loading="lazy"
-              decoding="async"
-              width={280}
-              height={158}
-              className="w-full h-auto object-cover transform group-hover:scale-105 transition-transform duration-500"
-            />
-            <div className="absolute inset-0 bg-primary/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" aria-hidden="true"></div>
-          </div>
-        </div>
-      </div>
-
-      <div className="container mx-auto px-6 md:px-12 mt-16 pt-8 border-t border-primary/10 text-center text-primary/50 text-sm">
-        <p>&copy; {new Date().getFullYear()} SafeView Acrylics. All rights reserved.</p>
       </div>
     </footer>
   );
-});
+}
